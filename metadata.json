@@ -1,0 +1,6 @@
+{
+  "name": "HostIt",
+  "description": "Mini HTML hosting platform. Write code, get a link.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

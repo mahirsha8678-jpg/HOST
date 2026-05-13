@@ -1,0 +1,35 @@
+{
+  "entities": {
+    "pages": {
+      "title": "Hosted Pages",
+      "description": "Stores user-created HTML pages.",
+      "type": "object",
+      "properties": {
+        "slug": {
+          "type": "string",
+          "description": "The unique identifier/URL path for the page."
+        },
+        "code": {
+          "type": "string",
+          "description": "The HTML content of the page."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the page was created."
+        },
+        "ownerId": {
+          "type": "string",
+          "description": "The UID of the user who created the page (if authenticated)."
+        }
+      },
+      "required": ["slug", "code", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/pages/{pageId}": {
+      "schema": "pages",
+      "description": "Collection of hosted HTML pages."
+    }
+  }
+}

@@ -1,0 +1,29 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default deny for everything
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Help function for user authentication check
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    // Help function to validate page data
+    function isValidPage(data) {
+      return data.slug is string && data.slug.size() <= 100 &&
+             data.code is string && data.code.size() <= 5000000 &&
+             data.createdAt != null;
+    }
+
+    // Pages collection rules
+    // Note: Backend (server.ts) uses Admin SDK which bypasses these rules.
+    // These are here for defense-in-depth and potential client-side read.
+    match /pages/{pageId} {
+      allow read: if true; // Pages must be public to be rendered via /p/:name if used directly
+      allow create, update, delete: if false; // Only server can write to prevent unauthorized deletion/hijacking
+    }
+  }
+}
